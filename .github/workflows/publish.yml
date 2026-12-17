@@ -23,5 +23,5 @@ jobs:
           img=ghcr.io/rocknchowda/r2d2-hello:$TAG
           broken=0; case "$TAG" in *broken*) broken=1;; esac
           docker build --build-arg BROKEN=$broken \
-            --label org.opencontainers.image.source=https://github.com/${{ github.repository }} -t "$img" .
+            --label org.opencontainers.image.source=https://github.com/${{ github.repository }} --build-arg VERSION=$TAG -t "$img" .
           docker push "$img"
