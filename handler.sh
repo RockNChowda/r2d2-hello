@@ -33,7 +33,10 @@ done
 
 authorized() {
   [ -n "${AGENT_TOKEN:-}" ] || return 2
-  [ "$auth" = "Bearer $AGENT_TOKEN" ]
+  # Compare sha256 digests of both sides (fixed length), not the raw strings.
+  a=$(printf %s "$auth" | sha256sum)
+  b=$(printf %s "Bearer $AGENT_TOKEN" | sha256sum)
+  [ "$a" = "$b" ]
 }
 
 case "$method $path" in
